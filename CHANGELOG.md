@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+- Fixed good documents sometimes being reported as damaged. The last part of the extracted text could be lost.
+- Fixed waiting past the time limit when a helper program left something running.
+
+macOS blocks the app the first time because it is not notarized by Apple: press Done, then System Settings > Privacy & Security > Open Anyway.
+
 ## 0.1.0
 
 First release.
