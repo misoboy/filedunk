@@ -4,6 +4,7 @@
 
 - Fixed good documents sometimes being reported as damaged. The last part of the extracted text could be lost.
 - Fixed waiting past the time limit when a helper program left something running.
+- Fixed the app quitting when an agent stopped before reading its whole prompt. You now see the agent's error instead.
 
 macOS blocks the app the first time because it is not notarized by Apple: press Done, then System Settings > Privacy & Security > Open Anyway.
 
