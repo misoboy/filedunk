@@ -139,6 +139,14 @@ enum English {
         "결과의 이름, 형식, 구성은 정해져 있어요. AI가 구성을 빠뜨리면 알려 드려요.": "The name, format and layout of results are fixed. If the AI leaves part of the layout out, FileDunk tells you.",
         "원본은 고치거나 덮어쓰지 않아요.": "Originals are never changed or overwritten.",
         "AI는 놓은 파일의 사본만 읽어요. 고른 에이전트를 못 쓰면 다른 곳으로 보내지 않고 멈춰요.": "The AI reads only copies of the files you drop. If the chosen agent is unavailable, FileDunk stops instead of sending them elsewhere.",
+        // README 그림의 자막
+        "주문 조회가 500 오류로 실패했어요. 로그는 두 개예요.": "Orders are failing with 500 errors. You have two logs.",
+        "두 파일을 끌면서": "Drag both files",
+        "Control을 누르고": "and press Control",
+        "원인 분석에 놓으면": "Drop them on Root cause",
+        "내 맥의 AI가 사본을 읽어요 (기다리는 시간은 줄였어요)": "The AI on your Mac reads copies (wait shortened)",
+        "원본 옆에 결과 파일이 생겨요": "The result appears next to the originals",
+        "유력한 원인은 DB 로그에 있던 배치 작업이에요": "Likely cause: a batch job, found in the DB log",
         // 지시문 파일 오류
         "{}: 맨 위에 --- 로 감싼 설정이 필요합니다": "{}: needs a settings block between --- lines at the top",
         "{}: name이 없습니다": "{}: name is missing",

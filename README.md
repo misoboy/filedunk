@@ -11,7 +11,7 @@
 
 **Drop files, and the AI already on your Mac reads them and leaves the result as a file.** Press Control while dragging and a donut menu opens at the cursor. This is a prototype.
 
-![Two log files dropped on the Root cause slice, and the result file that appears next to them](docs/images/demo-en.gif)
+![An app log full of 500 errors and a DB log are dropped on the Root cause slice, and a result file naming a batch job appears next to them](docs/images/demo-en.gif)
 
 *The menu, progress panel and result are real. The desktop and cursor are drawn, and the wait is shortened.*
 
