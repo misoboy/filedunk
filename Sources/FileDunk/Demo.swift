@@ -145,9 +145,10 @@ final class Demo {
                 if time >= dropped + 0.3, let last = self.panels.last {
                     let progress = (time - dropped - 0.3) / (done - dropped - 0.3)
                     let picture = time >= done ? last : self.panels[min(running - 1, Int(progress * Double(running)))]
-                    let slide = self.ease((time - dropped - 0.3) / 0.35)
-                    picture.draw(at: NSPoint(x: self.size.width - picture.size.width - 4 + (1 - slide) * 360, y: self.size.height - 30 - picture.size.height),
-                                 from: .zero, operation: .sourceOver, fraction: slide)
+                    let slide = CGFloat(self.ease((time - dropped - 0.3) / 0.35))
+                    let hidden: CGFloat = (1 - slide) * 360
+                    let corner = NSPoint(x: self.size.width - picture.size.width - 4 + hidden, y: self.size.height - 30 - picture.size.height)
+                    picture.draw(at: corner, from: .zero, operation: .sourceOver, fraction: slide)
                 }
 
                 if time >= reading {
