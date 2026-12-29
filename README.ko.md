@@ -13,13 +13,15 @@
 
 이미지나 PDF 합치기, 형식 변환처럼 내용을 이해할 필요가 없는 일은 하지 않는다. 기능을 넣고 빼는 기준은 [AGENTS.md](AGENTS.md)에 있다.
 
-## 써 보기
+## 설치
 
-```sh
-./scripts/bundle.sh && open build/FileDunk.app   # Xcode 없이 빌드
-./scripts/test.sh                            # 테스트
-./scripts/test-release.sh                    # 배포용 빌드로 같은 테스트
-```
+macOS 14 이상, 그리고 Claude Code, Antigravity, Ollama 중 하나가 필요하다. 비밀값 가리기는 없어도 된다.
+
+1. [릴리스](https://github.com/misoboy/filedunk/releases)에서 DMG를 받아 FileDunk를 Applications로 끌어다 놓는다.
+2. 애플 공증을 받지 않아 처음 한 번은 macOS가 막는다. **완료**를 누른 뒤 **시스템 설정 > 개인정보 보호 및 보안**에서 **확인 없이 열기**를 누른다.
+3. FileDunk는 메뉴 막대에 있다.
+
+## 쓰는 법
 
 1. Finder에서 파일을 끌기 시작한다.
 2. 끄는 도중에 Control을 누른다.
@@ -85,6 +87,18 @@ sections: 결정된 것, 할 일
 - 원본을 고치거나 덮어쓰지 않는다.
 
 화면 언어는 한국어와 영어. 맥의 언어를 따르고 설정에서 바꿀 수 있다. 문구를 고치거나 더하면 `Sources/FileDunkCore/English.swift`에 영어를 같이 넣는다. 빠지면 테스트가 실패한다.
+
+## 빌드
+
+Xcode 없이 Swift 6이 든 Command Line Tools만 있으면 된다.
+
+```sh
+./scripts/bundle.sh && open build/FileDunk.app
+./scripts/test.sh            # 테스트
+./scripts/test-release.sh    # 배포용 빌드로 같은 테스트
+```
+
+배포하려면 `VERSION`과 `CHANGELOG.md`를 고치고 `v0.1.0`처럼 같은 버전의 태그를 올린다. [워크플로](.github/workflows/build.yml)가 테스트하고 DMG를 만들어 올린다.
 
 ## 구조
 

@@ -26,6 +26,7 @@ enum English {
         "결과 {}개 완료": "{} results done",
         "결과 {}개 완료, {}개 실패 ({}: {})": "{} done, {} failed ({}: {})",
         // 설정: 에이전트
+        "메뉴 막대에 있어요. Finder에서 파일을 끌면서 Control을 누르고 조각에 놓으세요.": "FileDunk lives in the menu bar. Drag files in Finder, press Control, and drop them on a slice.",
         "에이전트": "Agents",
         "지시문": "Actions",
         "정보": "About",

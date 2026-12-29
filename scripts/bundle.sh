@@ -4,12 +4,24 @@ set -euo pipefail
 cd "${0:A:h:h}"
 CONFIG="${1:-release}"
 VERSION="$(tr -d '[:space:]' < VERSION)"
-swift build -c "$CONFIG" --product FileDunk
+# FILEDUNK_UNIVERSAL=1이면 애플 실리콘과 인텔 양쪽에서 도는 앱을 만든다. 따로 빌드해 합치므로 Xcode가 없어도 된다.
+TARGETS=("$(uname -m)")
+[[ "${FILEDUNK_UNIVERSAL:-0}" == 1 ]] && TARGETS=(arm64 x86_64)
+BINS=()
+for arch in $TARGETS; do
+  FLAGS=(-c "$CONFIG" --triple "$arch-apple-macosx14.0" --scratch-path ".build/app-$arch")
+  swift build "${FLAGS[@]}" --product FileDunk
+  BINS+=("$(swift build "${FLAGS[@]}" --show-bin-path)/FileDunk")
+done
 APP="build/FileDunk.app"
+# 여기서 실패하면 먼저 만든 앱은 그대로 남는다.
+mkdir -p build
+lipo -create "${BINS[@]}" -output build/FileDunk.bin
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp LICENSE "$APP/Contents/Resources/LICENSE.txt"
-cp "$(swift build -c "$CONFIG" --show-bin-path)/FileDunk" "$APP/Contents/MacOS/FileDunk"
+mv build/FileDunk.bin "$APP/Contents/MacOS/FileDunk"
+cp Resources/AppIcon.icns "$APP/Contents/Resources/"
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -17,6 +29,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleName</key><string>FileDunk</string>
   <key>CFBundleIdentifier</key><string>io.github.misoboy.filedunk</string>
   <key>CFBundleExecutable</key><string>FileDunk</string>
+  <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>$VERSION</string>
   <key>CFBundleVersion</key><string>$VERSION</string>
@@ -37,4 +50,5 @@ for folder in Desktop Documents Downloads; do
   echo "\"NS${folder}FolderUsageDescription\" = \"놓은 파일을 읽고 결과를 원본 옆에 저장합니다.\";"
 done > "$APP/Contents/Resources/ko.lproj/InfoPlist.strings"
 codesign --force --sign - "$APP"
-echo "완성: $APP ($VERSION)"
+touch "$APP"
+echo "완성: $APP ($VERSION, $(lipo -archs "$APP/Contents/MacOS/FileDunk"))"

@@ -25,6 +25,9 @@ final class Store: ObservableObject {
         reloadActions()
     }
 
+    var isFirstRun: Bool { !FileManager.default.fileExists(atPath: settingsFile.path) }
+    func finishFirstRun() { change { _ in } }
+
     var enabledActions: [FileDunkAction] { actions.filter { !settings.disabled.contains($0.id) } }
     var defaultAgent: AgentKind? { settings.effectiveDefault(agents) }
 

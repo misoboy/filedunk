@@ -112,6 +112,7 @@ struct SettingsView: View {
 
     private var agentTab: some View {
         VStack(alignment: .leading, spacing: 10) {
+            Text(L("메뉴 막대에 있어요. Finder에서 파일을 끌면서 Control을 누르고 조각에 놓으세요.")).fontWeight(.medium)
             HStack {
                 Text(L("기본 에이전트를 고르세요. 모든 지시문이 이 에이전트로 파일을 보내요.")).foregroundStyle(.secondary)
                 Spacer()
@@ -188,7 +189,7 @@ struct SettingsView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 HStack(spacing: 12) {
-                    Image(systemName: "circle.circle").font(.system(size: 34)).foregroundStyle(Color.accentColor)
+                    Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 52, height: 52)
                     VStack(alignment: .leading, spacing: 2) {
                         Text("FileDunk").font(.title2).bold()
                         Text(L("버전 \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "dev")"))

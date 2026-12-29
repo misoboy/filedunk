@@ -13,13 +13,15 @@
 
 FileDunk does not merge images or PDFs, convert formats, or do other work that needs no understanding of the content. [AGENTS.md](AGENTS.md) (Korean) has the rules for what goes in.
 
-## Try it
+## Install
 
-```sh
-./scripts/bundle.sh && open build/FileDunk.app   # builds without Xcode
-./scripts/test.sh                            # tests
-./scripts/test-release.sh                    # same tests on the optimized build
-```
+Needs macOS 14 or later, and Claude Code, Antigravity or Ollama. Redaction works without any of them.
+
+1. Download the DMG from [Releases](https://github.com/misoboy/filedunk/releases) and drag FileDunk to Applications.
+2. The app is not notarized by Apple, so macOS blocks it the first time. Press **Done**, then go to **System Settings > Privacy & Security** and press **Open Anyway**.
+3. FileDunk lives in the menu bar.
+
+## Use
 
 1. Start dragging a file in Finder.
 2. Press Control while dragging.
@@ -87,6 +89,18 @@ Separate decisions from things to do.
 ## Languages
 
 English and Korean. FileDunk follows the Mac's language and you can change it in Settings. Korean is the source text; add the English to `Sources/FileDunkCore/English.swift`. A test fails if one is missing.
+
+## Build
+
+Xcode is not needed; the Command Line Tools with Swift 6 are enough.
+
+```sh
+./scripts/bundle.sh && open build/FileDunk.app
+./scripts/test.sh            # tests
+./scripts/test-release.sh    # same tests on the optimized build
+```
+
+To release, update `VERSION` and `CHANGELOG.md` and push a matching tag such as `v0.1.0`. [The workflow](.github/workflows/build.yml) tests, builds the DMG and publishes it.
 
 ## Layout
 

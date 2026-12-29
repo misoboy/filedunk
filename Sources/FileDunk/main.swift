@@ -35,6 +35,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         item.menu = menu
         statusItem = item
         runDebugHooks()
+        // 메뉴 막대에만 있는 앱이라 처음 켠 사람에게는 설정 창으로 켜졌다는 것과 쓰는 법을 알린다.
+        if store.isFirstRun, ProcessInfo.processInfo.environment["FILEDUNK_HOME"] == nil {
+            store.finishFirstRun()
+            openSettings()
+        }
+    }
+
+    /// 켜져 있는 앱을 Finder에서 다시 열면 설정 창을 보여 준다.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
+        openSettings()
+        return false
     }
 
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
