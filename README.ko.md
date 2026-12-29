@@ -2,6 +2,13 @@
 
 [English](README.md)
 
+[![CI](https://github.com/misoboy/filedunk/actions/workflows/ci.yml/badge.svg)](https://github.com/misoboy/filedunk/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/misoboy/filedunk/actions/workflows/codeql.yml/badge.svg)](https://github.com/misoboy/filedunk/actions/workflows/codeql.yml)
+[![Engine coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmisoboy%2Ffiledunk%2Fbadges%2Fcoverage.json)](https://github.com/misoboy/filedunk/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Platform: macOS 14+](https://img.shields.io/badge/platform-macOS%2014%2B-lightgrey.svg)
+![Swift 6](https://img.shields.io/badge/Swift-6-orange.svg)
+
 **파일을 끌어다 놓기만 하면, 내 컴퓨터에 있는 AI가 내용을 읽고 결과를 파일로 남겨주는 맥 앱.** 파일을 끌면서 Control을 누르면 커서에 도넛 메뉴가 뜬다. 시제품이다.
 
 ## 약속
@@ -98,7 +105,7 @@ Xcode 없이 Swift 6이 든 Command Line Tools만 있으면 된다.
 ./scripts/test-release.sh    # 배포용 빌드로 같은 테스트
 ```
 
-배포하려면 `VERSION`과 `CHANGELOG.md`를 고치고 `v0.1.0`처럼 같은 버전의 태그를 올린다. [워크플로](.github/workflows/build.yml)가 테스트하고 DMG를 만들어 올린다.
+배포하려면 `VERSION`과 `CHANGELOG.md`를 고치고 `v0.1.0`처럼 같은 버전의 태그를 올린다. [워크플로](.github/workflows/release.yml)가 테스트하고 DMG를 만들어 올린다.
 
 ## 구조
 

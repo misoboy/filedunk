@@ -2,6 +2,13 @@
 
 [한국어](README.ko.md)
 
+[![CI](https://github.com/misoboy/filedunk/actions/workflows/ci.yml/badge.svg)](https://github.com/misoboy/filedunk/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/misoboy/filedunk/actions/workflows/codeql.yml/badge.svg)](https://github.com/misoboy/filedunk/actions/workflows/codeql.yml)
+[![Engine coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmisoboy%2Ffiledunk%2Fbadges%2Fcoverage.json)](https://github.com/misoboy/filedunk/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Platform: macOS 14+](https://img.shields.io/badge/platform-macOS%2014%2B-lightgrey.svg)
+![Swift 6](https://img.shields.io/badge/Swift-6-orange.svg)
+
 **Drop files, and the AI already on your Mac reads them and leaves the result as a file.** Press Control while dragging and a donut menu opens at the cursor. This is a prototype.
 
 ## Promises
@@ -100,7 +107,7 @@ Xcode is not needed; the Command Line Tools with Swift 6 are enough.
 ./scripts/test-release.sh    # same tests on the optimized build
 ```
 
-To release, update `VERSION` and `CHANGELOG.md` and push a matching tag such as `v0.1.0`. [The workflow](.github/workflows/build.yml) tests, builds the DMG and publishes it.
+To release, update `VERSION` and `CHANGELOG.md` and push a matching tag such as `v0.1.0`. [The workflow](.github/workflows/release.yml) tests, builds the DMG and publishes it.
 
 ## Layout
 

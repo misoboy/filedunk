@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "LICENSE"]
+  pull_request:
+    paths-ignore: ["docs/**", "LICENSE"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # 화면 문구의 영어 번역과 README의 약속 문장도 이 테스트가 확인한다. 그래서 .md만 고쳐도 돌린다.
+  test:
+    name: Test with coverage
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Swift version
+        run: swift --version
+      - name: Test
+        run: ./scripts/test.sh --enable-code-coverage
+      - name: Coverage summary
+        run: python3 scripts/coverage.py "$(swift test --show-codecov-path)" coverage.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coverage
+          path: coverage.json
+
+  # 최적화했을 때만 생기는 문제가 있어 같은 테스트를 배포용 빌드로도 돌린다.
+  test-release:
+    name: Test the optimized build
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./scripts/test-release.sh
+
+  dmg:
+    name: Build the DMG
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the app bundle and the DMG, as a release does
+        run: |
+          FILEDUNK_UNIVERSAL=1 ./scripts/bundle.sh
+          ./scripts/make-dmg.sh
+      - name: Check that the built app starts
+        run: ./scripts/smoke-test.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dmg
+          path: build/FileDunk-*.dmg*
+          retention-days: 7
+
+  # README의 커버리지 배지가 읽는 파일을 badges 브랜치에 올린다. main에 푸시할 때만 돈다.
+  coverage-badge:
+    name: Publish coverage badge
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: coverage
+      - name: Push to the badges branch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          mkdir out && cp coverage.json out/ && cd out
+          git init -q -b badges
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add coverage.json
+          git commit -q -m "Update coverage badge"
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" badges
