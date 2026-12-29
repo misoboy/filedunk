@@ -11,6 +11,10 @@
 
 **Drop files, and the AI already on your Mac reads them and leaves the result as a file.** Press Control while dragging and a donut menu opens at the cursor. This is a prototype.
 
+![Two log files dropped on the Root cause slice, and the result file that appears next to them](docs/images/demo-en.gif)
+
+*The menu, progress panel and result are real. The desktop and cursor are drawn, and the wait is shortened.*
+
 ## Promises
 
 1. One drop and it is done. The result is always a new file next to the original, or in ~/FileDunk/results if that folder is read-only.

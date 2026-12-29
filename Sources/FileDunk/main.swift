@@ -12,6 +12,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var statusItem: NSStatusItem?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        if let folder = ProcessInfo.processInfo.environment["FILEDUNK_DEMO"] {
+            Task {
+                do { try await Demo(folder: URL(fileURLWithPath: folder), store: store, center: center).run() }
+                catch { FileHandle.standardError.write(Data((error.localizedDescription + "\n").utf8)) }
+                NSApp.terminate(nil)
+            }
+            return
+        }
         _ = jobPanel
         store.detect()
         installEditMenu()

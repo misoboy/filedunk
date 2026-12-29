@@ -42,3 +42,4 @@ AI 에이전트를 이미 쓰면서 파일로 같은 부탁을 반복하는 사�
 - 화면 문구는 `L("한국어")`로 쓰고 `English.swift`에 영어를 넣는다. 한국어 문구에 가운뎃점을 쓰지 않는다.
 - `./scripts/test.sh`와 `./scripts/test-release.sh`를 모두 통과해야 한다.
 - 한컴 고지 문장은 지우거나 바꾸지 않는다.
+- 도넛이나 진행 창의 모양을 바꾸면 `./scripts/record-demo.sh ko`와 `en`으로 README 그림을 다시 만든다.
